@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+data/bishkek.osm
+
+local.properties

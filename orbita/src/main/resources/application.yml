@@ -1,0 +1,31 @@
+# База данных: PostgreSQL. Логин и пароль берутся из переменных окружения DB_USER, DB_PASSWORD
+# или из файла local.properties в папке проекта (см. README).
+spring:
+  config:
+    import: optional:file:./local.properties
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/orbita}
+    username: ${DB_USER:orbita}
+    password: ${DB_PASSWORD:orbita}
+    hikari:
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8080
+
+orbita:
+  # дорожная сеть Бишкека: если файла нет, он скачивается с Overpass API при первом запуске
+  osm-file: ${OSM_FILE:data/bishkek.osm}
+  osm-auto-download: true
+  # если скачать не удалось, используется небольшая синтетическая сетка
+  osm-fallback: data/sample.osm
+  admin-phone: admin
+  admin-password: ${ADMIN_PASSWORD:admin123}
+  offer-timeout-sec: 15
+  card-decline-rate: 0.1
+  # во сколько раз движение автомобилей быстрее реального (для наглядной демонстрации)
+  speed-factor: 10

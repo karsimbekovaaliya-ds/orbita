@@ -1,0 +1,9 @@
+.idea/
+*.iml
+target/
+node_modules/
+**/src/main/frontend/generated/
+*.log
+.env
+local.properties
+**/data/bishkek.osm

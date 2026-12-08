@@ -1,0 +1,5 @@
+package kg.orbita.domain;
+
+public enum OrderStatus {
+    SEARCHING, ASSIGNED, DRIVER_EN_ROUTE, DRIVER_ARRIVED, IN_PROGRESS, COMPLETED, PAID, CANCELLED
+}

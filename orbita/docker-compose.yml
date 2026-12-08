@@ -1,0 +1,15 @@
+# Быстрый способ получить PostgreSQL, если установлен Docker:  docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: orbita-postgres
+    environment:
+      POSTGRES_DB: orbita
+      POSTGRES_USER: orbita
+      POSTGRES_PASSWORD: orbita
+    ports:
+      - "5432:5432"
+    volumes:
+      - orbita-pgdata:/var/lib/postgresql/data
+volumes:
+  orbita-pgdata:

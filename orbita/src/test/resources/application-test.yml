@@ -1,0 +1,9 @@
+# Профиль test: база H2 в памяти ТОЛЬКО для автотестов (mvn test). Приложение работает на PostgreSQL.
+spring:
+  datasource:
+    url: jdbc:h2:mem:orbita;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

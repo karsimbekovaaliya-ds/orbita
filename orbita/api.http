@@ -1,0 +1,90 @@
+### Orbita API: файл для HTTP-клиента IntelliJ IDEA (приложение должно быть запущено, база PostgreSQL работает)
+### Каждый запрос выполняется кнопкой слева от него. Вход: Authorization: Basic <телефон> <пароль>
+
+### 1. Регистрация пассажира
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"fullName": "Айбек Пассажиров", "phone": "+996700000001", "password": "secret1", "role": "PASSENGER"}
+
+### 2. Регистрация водителя
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"fullName": "Бакыт Водителев", "phone": "+996700000002", "password": "secret2", "role": "DRIVER",
+ "vehicleBrand": "Toyota", "vehicleModel": "Camry", "vehiclePlate": "B 1234 AB"}
+
+### 3. Администратор смотрит водителей
+GET http://localhost:8080/api/admin/drivers
+Authorization: Basic admin admin123
+
+### 4. Администратор подтверждает водителя (id из предыдущего ответа)
+POST http://localhost:8080/api/admin/drivers/1/approve
+Authorization: Basic admin admin123
+
+### 5. Водитель выходит на линию
+POST http://localhost:8080/api/driver/online
+Authorization: Basic +996700000002 secret2
+
+### 6. Водитель сообщает положение
+PUT http://localhost:8080/api/driver/position
+Authorization: Basic +996700000002 secret2
+Content-Type: application/json
+
+{"lat": 42.8700, "lon": 74.5800}
+
+### 7. Пассажир: маршрут и цены по тарифам
+POST http://localhost:8080/api/passenger/quote
+Authorization: Basic +996700000001 secret1
+Content-Type: application/json
+
+{"fromLat": 42.8715, "fromLon": 74.5815, "toLat": 42.8805, "toLon": 74.5945}
+
+### 8. Пассажир создает заказ (tariffId из предыдущего ответа)
+POST http://localhost:8080/api/passenger/orders
+Authorization: Basic +996700000001 secret1
+Content-Type: application/json
+
+{"fromLat": 42.8715, "fromLon": 74.5815, "toLat": 42.8805, "toLon": 74.5945, "tariffId": 1, "paymentMethod": "CASH"}
+
+### 9. Водитель видит предложение
+GET http://localhost:8080/api/driver/offer
+Authorization: Basic +996700000002 secret2
+
+### 10. Водитель принимает заказ (id заказа из ответа 8)
+POST http://localhost:8080/api/driver/orders/1/accept
+Authorization: Basic +996700000002 secret2
+
+### 11. Водитель прибыл
+POST http://localhost:8080/api/driver/orders/1/arrived
+Authorization: Basic +996700000002 secret2
+
+### 12. Начало поездки
+POST http://localhost:8080/api/driver/orders/1/start
+Authorization: Basic +996700000002 secret2
+
+### 13. Завершение поездки
+POST http://localhost:8080/api/driver/orders/1/complete
+Authorization: Basic +996700000002 secret2
+
+### 14. Пассажир оплачивает (имитация)
+POST http://localhost:8080/api/passenger/orders/1/pay
+Authorization: Basic +996700000001 secret1
+Content-Type: application/json
+
+{"method": "CASH"}
+
+### 15. Пассажир оценивает поездку
+POST http://localhost:8080/api/passenger/orders/1/rate
+Authorization: Basic +996700000001 secret1
+Content-Type: application/json
+
+{"stars": 5, "comment": "Отлично"}
+
+### 16. Администратор: все заказы, параметры формул
+GET http://localhost:8080/api/admin/orders
+Authorization: Basic admin admin123
+
+###
+GET http://localhost:8080/api/admin/settings
+Authorization: Basic admin admin123

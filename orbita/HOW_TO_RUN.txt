@@ -1,0 +1,27 @@
+ORBITA: КАК ЗАПУСТИТЬ (база данных: PostgreSQL)
+
+ШАГ 1. PostgreSQL
+  Должен быть запущен PostgreSQL (порт 5432). Логин postgres и пароль уже прописаны в файле local.properties.
+  Базу данных orbita приложение создаст само при первом запуске, таблицы тоже.
+  Если у тебя другой логин, пароль или порт: отредактируй local.properties (DB_URL, DB_USER, DB_PASSWORD).
+  Файл local.properties содержит пароль: не отправляй его другим людям.
+
+ШАГ 2. Проект
+  Нужны IntelliJ IDEA, JDK 17 или новее и ИНТЕРНЕТ (Maven-зависимости, плитки карты, дороги Бишкека).
+  File > Open > выбери папку orbita, ВНУТРИ КОТОРОЙ лежит файл pom.xml (не внешнюю папку архива).
+  Если проект уже открыт не так: правый клик по pom.xml > Add as Maven Project.
+  Подожди, пока справа внизу закончится загрузка Maven-зависимостей.
+
+ШАГ 3. Запуск
+  Открой src/main/java/kg/orbita/OrbitaApplication.java и нажми зеленый треугольник у main > Run.
+  ПЕРВЫЙ ЗАПУСК ДОЛГИЙ (несколько минут): приложение скачивает дороги Бишкека, Vaadin собирает интерфейс.
+  Дождись в консоли строки "Started OrbitaApplication".
+  Открой в браузере http://localhost:8080
+  Администратор: логин admin, пароль admin123.
+
+Если в консоли "Connection ... refused": PostgreSQL не запущен (Windows: Win+R > services.msc > postgresql > Запустить).
+Если "password authentication failed": пароль или логин в local.properties не подходят к твоему PostgreSQL.
+
+Весь код проекта написан на Java, JavaScript-файлов в проекте нет (интерфейс Vaadin, карта OsmMap).
+Подробный сценарий проверки по ролям и симуляция: README.md
+Если что-то не запустилось: скопируй текст ошибки из консоли и пришли мне, я исправлю.
